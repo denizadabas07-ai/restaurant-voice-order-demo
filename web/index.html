@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restoran Sipariş Demosu</title><link rel="stylesheet" href="/styles.css"><script defer src="/app.js"></script></head>
+<body><main>
+<header><h1>Restoran Sipariş Demosu</h1><p>Türkçe telefon görüşmesini tarayıcıda dene. Sipariş kayıtları yerel demo verisidir.</p></header>
+<div class="layout">
+<section class="panel conversation" aria-labelledby="conversation">
+<div class="section-title"><h2 id="conversation">Görüşme</h2><span id="mode"></span></div>
+<ol id="log" role="log" aria-live="polite" aria-label="Görüşme geçmişi"></ol>
+<form id="message-form"><label for="message">Mesajın</label>
+<div class="composer"><input id="message" maxlength="300" autocomplete="off" placeholder="İki pizza ve bir ayran" required disabled><button id="send" disabled>Gönder</button></div>
+</form>
+<div class="actions">
+<button class="secondary" id="mic" type="button" disabled>Mikrofon</button>
+<label class="check"><input id="speak" type="checkbox"> Yanıtı seslendir</label>
+<button class="secondary" id="reset" type="button">Yeni görüşme</button>
+</div>
+<p id="mic-note">Mikrofon kullanımı tarayıcı desteğine bağlıdır. Tarayıcın sesi konuşma tanıma hizmetine gönderebilir.</p>
+<p id="feedback" role="status"></p>
+</section>
+<div class="column">
+<section class="panel" aria-labelledby="basket"><h2 id="basket">Sepet</h2><ul id="cart"></ul>
+<div class="total"><span>Toplam</span><strong id="total"></strong></div>
+<button id="confirm" type="button" disabled>Demo siparişini onayla</button></section>
+<section class="panel menu" aria-labelledby="menu-title"><h2 id="menu-title">Demo menüsü</h2><ul id="menu"></ul></section>
+</div></div>
+</main></body></html>
