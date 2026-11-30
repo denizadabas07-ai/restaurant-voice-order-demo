@@ -1,0 +1,17 @@
+{
+  "name": "pideci-asistan",
+  "version": "1.0.0",
+  "description": "Vapi webhook intake for the restaurant telephone-order prototype.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

@@ -1,36 +1,36 @@
-# Restaurant Voice Order Demo
+# Restaurant Voice Order Bot
 
-A browser-based simulation of a Turkish phone order. It supports typed turns, optional browser speech input and output, a menu-backed cart, and explicit confirmation before creating a local SQLite receipt.
+The original Node.js and Express backend for a Turkish restaurant phone-order assistant. A Vapi function call reaches the order webhook with a phone field, order summary, total, and delivery address. The portfolio revision validates these fields and returns a result correlated to each Vapi call.
 
-![Restaurant demo with a sample cart](examples/preview.png)
+## Run the original project
 
-## Run
-
-Python 3.10 or newer. No external Python packages are required.
+Requires Node.js 22 or newer. From the repository root:
 
 ```bash
-python app.py
-python -m unittest -v
+cd original
+npm ci --ignore-scripts
+npm test
 ```
 
-Open **http://127.0.0.1:8766**. Try “iki pizza ve bir ayran”, then “bir pizza çıkar”. Confirm with the button or submit the exact phrase “siparişi onaylıyorum”. A microphone transcript appears in the input for review before submission. Some browsers use a network service to recognize speech. Text entry works without it.
+To run the endpoint in PowerShell, set a local test credential and start the app:
 
-## Optional local LLM mode
-
-With a locally installed, structured-output-capable [Ollama](https://docs.ollama.com/capabilities/structured-outputs) model, start the Ollama service and run:
-
-```bash
-python app.py --model YOUR_INSTALLED_MODEL
+```powershell
+$env:VAPI_WEBHOOK_SECRET = [guid]::NewGuid().ToString('N')
+npm start
 ```
 
-The adapter sends a JSON Schema to the local chat API. The model proposes menu edits. The application validates the commands, looks up prices, enforces quantity and cart version limits, and handles confirmation independently. If the service is unavailable or returns an invalid response, the app shows that it switched to its rule-based mode. Adapter tests use a simulated HTTP model server.
+The server binds to `127.0.0.1:3000`. A configured Vapi function tool can use a Bearer credential and send requests to `POST /api/siparis-al`. The default function name in the portfolio copy is `siparis_al`. Set `VAPI_TOOL_NAME` to match the configured tool. The tests include synthetic request examples.
 
-## Scope
+## Review changes
 
-The app simulates a telephone flow inside the browser. The menu and prices are fictional, receipts stay in local SQLite, and no telephony, merchant, or payment integration is present. The microphone and speech output depend on the browser and its speech services. The default rule-based mode supports simple add, remove, set quantity, menu, and summary requests.
+- Match every tool result or error to its `toolCallId`. Read the current Vapi call list and the formats used by the original project.
+- Authenticate the request before parsing the body, limit payload size, and validate order fields.
+- Print a receipt event without logging the raw payload, phone number, or delivery address.
 
-## Türkçe özet
+The supplied archive contains the webhook source. The assistant prompt, model configuration and phone number are account-side. The tests exercise the local HTTP contract. A live call, persistent order storage and kitchen integration were outside that test scope. [Vapi function tools](https://docs.vapi.ai/tools/custom-tools) · [Vapi server authentication](https://docs.vapi.ai/server-url/server-authentication)
 
-Türkçe restoran sipariş görüşmesini tarayıcıda simüle eder. Menü doğrulaması yapar, sepeti tutar ve açık onayla demo siparişi kaydeder. İsteğe bağlı Ollama entegrasyonu yapılandırılmış JSON komutları üretir.
+## Türkçe
 
-*AI-assisted portfolio recreation based on a prior project idea.*
+Bu depo, özgün restoran telefon siparişi projesinin gözden geçirilmiş webhook kaynaklarını içerir. Vapi araç çağrılarını doğrular ve her çağrı için kimliğiyle eşleşen bir yanıt verir. Testler sentetik sipariş verisi kullanır.
+
+[Earlier rule-based simulator](DEMO.md)
